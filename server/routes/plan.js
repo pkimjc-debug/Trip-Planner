@@ -4,9 +4,9 @@ import { streamTravelPlan } from '../services/openai.js'
 const router = Router()
 
 router.post('/', async (req, res) => {
-  const { destination, travelers, startDate, endDate, budget, concept } = req.body
+  const { origin, destination, travelers, startDate, endDate, budget, concept } = req.body
 
-  if (!destination || !travelers || !startDate || !endDate || !budget || !concept) {
+  if (!origin || !destination || !travelers || !startDate || !endDate || !budget || !concept) {
     return res.status(400).json({ error: '모든 항목을 입력해주세요.' })
   }
 

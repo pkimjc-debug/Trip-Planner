@@ -23,7 +23,7 @@ const SYSTEM_PROMPT = `당신은 전문 여행 플래너입니다.
 여행 컨셉에 맞는 식당 및 카페를 5곳 이상 추천 (대표 메뉴와 가격대 포함)
 
 ## 교통 안내
-이동 수단별 팁 (대중교통 / 렌터카 / 택시 비교 포함)
+출발지에서 목적지까지의 이동 수단 (항공 / 기차 / 버스 등) 및 현지 이동 수단별 팁 (대중교통 / 렌터카 / 택시 비교 포함)
 
 ## 예산 내역
 항목별 예상 비용 (숙박, 식비, 교통, 입장료, 기타) 및 총합
@@ -32,7 +32,7 @@ const SYSTEM_PROMPT = `당신은 전문 여행 플래너입니다.
 현지 주의사항, 사전 예약 필요 사항, 날씨, 짐 챙기기 팁 등`
 
 export async function streamTravelPlan(formData, res) {
-  const { destination, travelers, startDate, endDate, budget, concept } = formData
+  const { origin, destination, travelers, startDate, endDate, budget, concept } = formData
 
   const start = new Date(startDate)
   const end = new Date(endDate)
@@ -41,6 +41,7 @@ export async function streamTravelPlan(formData, res) {
 
   const userPrompt = `다음 정보로 여행 계획을 세워주세요:
 
+- 출발지: ${origin}
 - 여행 목적지: ${destination}
 - 여행 인원: ${travelers}명
 - 여행 기간: ${startDate} ~ ${endDate} (${nights}박 ${days}일)

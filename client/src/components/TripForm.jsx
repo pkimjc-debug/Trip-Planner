@@ -18,6 +18,7 @@ const CONCEPT_OPTIONS = [
 
 export default function TripForm({ onSubmit }) {
   const [formData, setFormData] = useState({
+    origin: '',
     destination: '',
     travelers: 2,
     startDate: '',
@@ -36,6 +37,9 @@ export default function TripForm({ onSubmit }) {
     e.preventDefault()
     setValidationError('')
 
+    if (!formData.origin.trim()) {
+      return setValidationError('출발지를 입력해주세요.')
+    }
     if (!formData.destination.trim()) {
       return setValidationError('여행 목적지를 입력해주세요.')
     }
@@ -54,6 +58,18 @@ export default function TripForm({ onSubmit }) {
 
   return (
     <form className="trip-form" onSubmit={handleSubmit}>
+      <div className="form-group">
+        <label htmlFor="origin">출발지</label>
+        <input
+          id="origin"
+          name="origin"
+          type="text"
+          placeholder="예: 서울, 부산, 인천"
+          value={formData.origin}
+          onChange={handleChange}
+        />
+      </div>
+
       <div className="form-group">
         <label htmlFor="destination">여행 목적지</label>
         <input
